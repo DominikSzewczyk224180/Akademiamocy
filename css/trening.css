@@ -14,7 +14,7 @@
   --sa-b: env(safe-area-inset-bottom, 0px);
   --sa-l: env(safe-area-inset-left, 0px);
   --faza: var(--rose);
-  --klip-tlo: #FCEAF0;
+  --klip-tlo: #FEE9F0;
   min-height: 100vh;
   min-height: 100dvh;
   -webkit-tap-highlight-color: transparent;
@@ -56,7 +56,7 @@
   overflow: hidden;
   border-radius: var(--r-l);
   background: var(--klip-tlo);
-  box-shadow: 0 30px 60px -40px rgba(47, 35, 35, 0.6);
+  box-shadow: 0 30px 60px -40px rgba(72, 64, 62, 0.6);
 }
 .trn-start__poster img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .trn-chip {
@@ -71,7 +71,7 @@
 }
 .trn-start__copy { display: grid; gap: 1.1rem; align-content: start; }
 .trn-start__title {
-  font-family: var(--font-display);
+  font-family: var(--font-brand);
   font-stretch: var(--display-stretch);
   font-size: clamp(2.6rem, 1.6rem + 3vw, 4rem);
   font-weight: var(--display-bold);
@@ -122,7 +122,7 @@
   z-index: 2;
   min-height: 60px;
   font-size: 1.1rem;
-  box-shadow: 0 18px 36px -18px rgba(47, 35, 35, 0.7);
+  box-shadow: 0 18px 36px -18px rgba(72, 64, 62, 0.7);
 }
 .trn-start__fine { font-size: var(--fs-xs); color: var(--cocoa-2); text-align: center; }
 @media (min-width: 960px) {
@@ -163,14 +163,14 @@
   padding: 0 0.75rem;
   border: 0;
   border-radius: var(--r-pill);
-  background: #EEF3EB;
+  background: #F5EEF9;
   color: var(--sage-ink);
   font-size: var(--fs-xs);
   font-weight: 650;
   white-space: nowrap;
 }
 .trn-wake .ico { width: 16px; height: 16px; }
-.trn-wake.is-warn { background: var(--butter-soft); color: #7A5E12; }
+.trn-wake.is-warn { background: var(--butter-soft); color: #8B5400; }
 .trn-wake.is-off { background: var(--ballet-soft); color: var(--cocoa-2); }
 
 .trn-media {
@@ -197,7 +197,7 @@
 .trn-video.is-on { opacity: 1; }
 .trn-video.is-lustro { transform: scaleX(-1); }
 .trn-bars { position: absolute; z-index: 3; top: 10px; left: 12px; right: 12px; display: flex; gap: 4px; }
-.trn-bars i { flex: 1; height: 4px; overflow: hidden; border-radius: 2px; background: rgba(47, 35, 35, 0.16); }
+.trn-bars i { flex: 1; height: 4px; overflow: hidden; border-radius: 2px; background: rgba(72, 64, 62, 0.16); }
 .trn-bars b { display: block; width: var(--fill, 0%); height: 100%; background: var(--cocoa); }
 .trn-scrim { display: none; }
 .trn-tap { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; border: 0; background: transparent; cursor: default; }
@@ -264,7 +264,7 @@
 .trn-info { grid-area: info; display: grid; gap: 0.25rem; align-content: start; min-width: 0; }
 .trn-block { font-size: var(--fs-xs); font-weight: 700; color: var(--rose-ink); }
 .trn-name {
-  font-family: var(--font-display);
+  font-family: var(--font-brand);
   font-stretch: var(--display-stretch);
   font-size: clamp(1.6rem, 1.2rem + 2vw, 2.2rem);
   font-weight: var(--display-bold);
@@ -299,7 +299,7 @@
 .trn-meter i { display: block; width: var(--fill, 0%); height: 100%; border-radius: 4px; background: var(--faza); }
 .trn-done { grid-area: done; min-height: 52px; }
 .trn-done.is-ready { animation: gotowe 1.6s ease-in-out infinite; }
-@keyframes gotowe { 50% { box-shadow: 0 0 0 8px rgba(224, 125, 152, 0.28); } }
+@keyframes gotowe { 50% { box-shadow: 0 0 0 8px rgba(231, 117, 164, 0.28); } }
 .trn-mistake { grid-area: mistake; justify-self: start; padding: 0.4rem 0.8rem; border-radius: var(--r-m); background: var(--butter-soft); font-size: var(--fs-xs); font-weight: 550; }
 .trn-mistake:empty { display: none; }
 .trn-next {
@@ -391,7 +391,7 @@
 }
 
 /* 3. Kino: telefon poziomo, pełny ekran albo obrót CSS ---------------------- */
-.trn.is-kino .trn-play { background: #140F0F; }
+.trn.is-kino .trn-play { background: #151112; }
 .trn.is-kino .trn-stage { display: block; position: absolute; inset: 0; padding: 0; }
 .trn.is-kino .trn-media { position: absolute; inset: 0; margin: 0; border-radius: 0; aspect-ratio: auto; }
 .trn.is-kino .trn-media::before {
@@ -412,8 +412,8 @@
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(to top, rgba(20, 15, 15, 0.62), rgba(20, 15, 15, 0) 42%),
-    linear-gradient(to bottom, rgba(20, 15, 15, 0.38), rgba(20, 15, 15, 0) 26%);
+    linear-gradient(to top, rgba(21, 17, 18, 0.62), rgba(21, 17, 18, 0) 42%),
+    linear-gradient(to bottom, rgba(21, 17, 18, 0.38), rgba(21, 17, 18, 0) 26%);
   pointer-events: none;
 }
 .trn.is-kino .trn-panel { position: absolute; inset: 0; z-index: 3; display: block; padding: 0; overflow: visible; pointer-events: none; }
@@ -514,7 +514,7 @@
   display: grid;
   place-items: center;
   padding: 1.5rem;
-  background: rgba(20, 15, 15, 0.45);
+  background: rgba(21, 17, 18, 0.45);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
@@ -528,7 +528,7 @@
   text-align: center;
 }
 .trn-pause__title {
-  font-family: var(--font-display);
+  font-family: var(--font-brand);
   font-stretch: var(--display-stretch);
   font-size: 2.4rem;
   font-weight: var(--display-bold);
@@ -555,11 +555,11 @@
   border-radius: var(--band-r);
   background: var(--white);
   text-align: center;
-  box-shadow: 0 40px 70px -46px rgba(47, 35, 35, 0.55);
+  box-shadow: 0 40px 70px -46px rgba(72, 64, 62, 0.55);
 }
 .trn-end__badge { width: 104px; font-size: 1rem; transform: rotate(-8deg); }
 .trn-end__title {
-  font-family: var(--font-display);
+  font-family: var(--font-brand);
   font-stretch: var(--display-stretch);
   font-size: clamp(2.2rem, 1.6rem + 2vw, 3rem);
   font-weight: var(--display-bold);
@@ -574,7 +574,7 @@
   width: 100%;
   padding: 0.9rem 1rem;
   border-radius: var(--r-m);
-  background: #EEF3EB;
+  background: #F5EEF9;
   color: var(--sage-ink);
 }
 .trn-end__unlock strong { color: var(--cocoa); }
@@ -606,7 +606,7 @@
   padding: 1rem calc(var(--sa-r) + 1rem) calc(var(--sa-b) + 1rem) calc(var(--sa-l) + 1rem);
   border-radius: 24px 24px 0 0;
   background: var(--white);
-  box-shadow: 0 -20px 50px -20px rgba(47, 35, 35, 0.45);
+  box-shadow: 0 -20px 50px -20px rgba(72, 64, 62, 0.45);
   font-size: var(--fs-xs);
 }
 .trn-diag__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }

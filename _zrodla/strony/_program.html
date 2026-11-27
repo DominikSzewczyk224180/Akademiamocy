@@ -6,7 +6,7 @@ Treść bierze się z data/programs.js. Znaczniki {{p.*}} wypełnia _zrodla/budu
   <main id="tresc">
 
     <!-- 1. Hero programu w jego kolorze -->
-    <section class="band band--{{p.kolor_band}} prog-hero" aria-labelledby="prog-tytul">
+    <section class="band band--poswiata band--{{p.kolor_band}} prog-hero" aria-labelledby="prog-tytul">
       <div class="wrap prog-hero__grid">
         <div class="prog-hero__text">
           <nav class="crumbs" aria-label="Okruszki"><a href="index.html">Akademia</a><span aria-hidden="true">/</span><a href="index.html#programy">Programy</a><span aria-hidden="true">/</span><span aria-current="page">{{p.krotka}}</span></nav>
@@ -25,7 +25,7 @@ Treść bierze się z data/programs.js. Znaczniki {{p.*}} wypełnia _zrodla/budu
         <div class="prog-hero__visual">
           <div class="ticket">
             <div class="ticket__head">
-              <svg class="prog__icon" aria-hidden="true"><use href="#{{p.ikona}}"/></svg>
+              <span class="ticket__plate heks-plytka" aria-hidden="true">{{p.grafika_bilet}}</span>
               <span><strong>{{p.trening_opis}}</strong><span>{{p.trening_info}}</span></span>
             </div>
             <div class="ticket__bar" aria-hidden="true"><i style="--b: var(--blk-1); --g: 5"></i><i style="--b: var(--blk-2); --g: 6"></i><i style="--b: var(--blk-3); --g: 12"></i><i style="--b: var(--blk-4); --g: 5"></i></div>

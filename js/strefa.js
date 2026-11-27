@@ -363,10 +363,10 @@
       var a = i * Math.PI * 2 / 5;
       g += '<circle cx="' + (Math.cos(a) * 4.2).toFixed(1) + '" cy="' + (Math.sin(a) * 4.2).toFixed(1) + '" r="3.2" fill="' + kolor + '"/>';
     }
-    return g + '<circle r="2.2" fill="#E9D27F"/></g>';
+    return g + '<circle r="2.2" fill="#FEC78D"/></g>';
   }
   function rozetaSvg(level, stan) {
-    var kolory = { step: ['#F2B6C6', '#FBE3EA', '#E07D98'], klus: ['#ADC3A4', '#E3ECDE', '#7E9677'], galop: ['#E9D27F', '#F8EFC9', '#C9AE6A'] }[level] || ['#F2B6C6', '#FBE3EA', '#E07D98'];
+    var kolory = { step: ['#FDAECC', '#FEE1EB', '#E775A4'], klus: ['#CBAFD7', '#EFE4F4', '#A57BB5'], galop: ['#FEC78D', '#FFEBD7', '#E7A04F'] }[level] || ['#FDAECC', '#FEE1EB', '#E775A4'];
     var pkt = [];
     for (var i = 0; i < 72; i++) {
       var th = i / 72 * Math.PI * 2;
@@ -376,7 +376,7 @@
     return '<g class="ob-proba__ros">' +
       '<path d="M-14 20 L-4 24 L-10 58 L-16 52 L-24 56 Z" fill="' + kolory[2] + '"/><path d="M14 20 L4 24 L10 58 L16 52 L24 56 Z" fill="' + kolory[0] + '"/>' +
       '<polygon points="' + pkt.join(' ') + '" fill="' + kolory[0] + '"/><circle r="20" fill="' + kolory[1] + '"/><circle r="15" fill="#FFFFFF"/>' +
-      (stan === 'zaliczona' ? '<path d="M-6 0 L-1.5 4.5 L7 -4.5" fill="none" stroke="' + kolory[2] + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' : '<circle r="4.5" fill="#2F2323"/>') +
+      (stan === 'zaliczona' ? '<path d="M-6 0 L-1.5 4.5 L7 -4.5" fill="none" stroke="' + kolory[2] + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' : '<circle r="4.5" fill="#48403E"/>') +
       '</g>';
   }
   /* Koń z jeźdźczynią stoi na prostym odcinku przed bieżącą przeszkodą (albo przed Próbą Mocy),
@@ -418,7 +418,7 @@
     s += '<rect class="sz-map__arena" x="14" y="14" width="' + (u.W - 28) + '" height="' + (u.H - 28) + '" rx="' + (nazwaUkladu === 'poziom' ? 64 : 48) + '"/>';
     s += '<rect class="sz-map__rail" x="28" y="28" width="' + (u.W - 56) + '" height="' + (u.H - 56) + '" rx="' + (nazwaUkladu === 'poziom' ? 52 : 38) + '"/>';
     var rogi = nazwaUkladu === 'poziom' ? [[60, 60], [u.W - 60, 60], [60, u.H - 60], [u.W - 60, u.H - 60]] : [[56, 56], [u.W - 56, 56], [56, u.H - 56], [u.W - 56, u.H - 56]];
-    rogi.forEach(function (r, i) { s += kwiat(r[0], r[1], i % 2 ? '#ADC3A4' : '#F2B6C6') + kwiat(r[0] + (i % 2 ? -14 : 14), r[1] + 9, i % 2 ? '#F2B6C6' : '#ADC3A4'); });
+    rogi.forEach(function (r, i) { s += kwiat(r[0], r[1], i % 2 ? '#CBAFD7' : '#FDAECC') + kwiat(r[0] + (i % 2 ? -14 : 14), r[1] + 9, i % 2 ? '#FDAECC' : '#CBAFD7'); });
     /* nogi trasy */
     var start = [u.start.x, u.start.y, 0, 1];
     for (var i = 0; i < pkt.length; i++) {
@@ -439,7 +439,7 @@
       var g = '<a class="ob ob--' + st2 + '" href="' + linkPrzegladu(k, nr) + '" aria-label="' + opis + '"><g transform="translate(' + q[0] + ' ' + q[1] + ') scale(' + u.skala + ')">';
       g += '<rect class="ob__hit" x="-44" y="-96" width="88" height="148" rx="20"/>';
       if (st2 === 'now') { g += '<circle class="ob__halo" r="44"/>'; }
-      g += kwiat(-15, -40, '#F2B6C6') + kwiat(15, 40, '#ADC3A4');
+      g += kwiat(-15, -40, '#FDAECC') + kwiat(15, 40, '#CBAFD7');
       g += '<line class="ob__bar" x1="0" y1="-31" x2="0" y2="31"/>';
       if (oxer) { g += '<line class="ob__bar ob__bar--2" x1="' + (-11 * q[3]) + '" y1="-31" x2="' + (-11 * q[3]) + '" y2="31"/>'; }
       g += '<circle class="ob__stand" cy="-34" r="5.5"/><circle class="ob__stand" cy="34" r="5.5"/>';

@@ -18,64 +18,117 @@
 
 
 /* 1. Fonty ---------------------------------------------------------------
-   Instrument Sans: szerokość 75-100%, grubość 400-700.
-   Polskie znaki siedzą w plikach latin-ext. Licencja SIL OFL. */
+   Kroje marki to Avenir (Heavy i Book) oraz Snell Roundhand. Oba są wbudowane w macOS i iOS,
+   więc na Macu i iPhonie strona bierze je prosto z systemu (nic nie wysyłamy, licencja nie jest potrzebna).
+   Na Windowsie i Androidzie ich nie ma, dlatego dla tych urządzeń w paczce są darmowe odpowiedniki
+   z licencją SIL OFL: Nunito Sans (grubość 200-1000) zamiast Avenir i Great Vibes zamiast Snell Roundhand.
+   Po zakupie licencji webowej wystarczy dodać pliki Avenir i Snell Roundhand tutaj, a strona wszędzie pokaże oryginał.
+   Polskie znaki siedzą w plikach latin-ext. */
 
 @font-face {
-  font-family: "Instrument Sans Variable";
+  font-family: "Nunito Sans";
   font-style: normal;
   font-display: swap;
-  font-weight: 400 700;
-  font-stretch: 75% 100%;
-  src: url("../assets/fonts/instrument-sans-latin-ext-standard-normal.woff2") format("woff2-variations");
+  font-weight: 200 1000;
+  src: url("../assets/fonts/nunito-sans-latin-ext-wght-normal.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Instrument Sans Variable";
+  font-family: "Nunito Sans";
   font-style: normal;
   font-display: swap;
-  font-weight: 400 700;
-  font-stretch: 75% 100%;
-  src: url("../assets/fonts/instrument-sans-latin-standard-normal.woff2") format("woff2-variations");
+  font-weight: 200 1000;
+  src: url("../assets/fonts/nunito-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url("../assets/fonts/nunito-sans-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url("../assets/fonts/nunito-sans-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Great Vibes";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../assets/fonts/great-vibes-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Great Vibes";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../assets/fonts/great-vibes-latin-400-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /* 2. Tokeny --------------------------------------------------------------- */
 
 :root {
-  /* Kolory: jasne, czyste pastele i kakaowy tekst */
+  /* Kolory marki: śliwka, lawenda, róż, morela i grafit (paleta z księgi znaku).
+     Nazwy zmiennych zostały z wersji 1, wartości są już z palety marki. */
+  --plum: #8E3089;          /* śliwka: logo, akcent w tekście */
+  --lavender: #A075B1;      /* lawenda */
+  --brand-pink: #EE7AAA;    /* róż */
+  --apricot: #F8AE5B;       /* morela */
+  --graphite: #48403E;      /* grafit: tekst i ciemne przyciski */
+
   --paper: #FFF9F8;
   --white: #FFFFFF;
-  --ballet: #F9DCE3;        /* baletowy róż: pasy i karty */
-  --ballet-soft: #FDEEF2;
-  --pink: #F2B6C6;          /* naklejki, wypełnienia */
-  --rose: #E07D98;          /* akcent: postęp, aktywne elementy */
-  --rose-ink: #A8435F;      /* akcent w tekście, kontrast AA */
-  --sage: #D7E2D1;
-  --sage-deep: #ADC3A4;
-  --sage-ink: #4F6648;
-  --butter: #F7EBB5;
-  --butter-soft: #FBF4D9;
-  --butter-deep: #E9D27F;
-  --cocoa: #2F2323;         /* tekst */
-  --cocoa-2: #6B5858;       /* tekst pomocniczy, kontrast AA */
-  --line: #F0DEDE;
-  --line-2: #E4C9CB;
-  --on-dark: #FFF3F5;
-  --on-dark-2: #D9C3C7;
-  --error: #A2334F;
+  --ballet: #FCE3EE;        /* róż jasny: pasy i karty */
+  --ballet-soft: #FEF1F6;
+  --pink: #F8BCD5;          /* róż średni: naklejki, wypełnienia */
+  --rose: #EE7AAA;          /* róż marki: postęp, aktywne elementy */
+  --rose-ink: #8E3089;      /* śliwka: akcent w tekście, kontrast AA */
+  --sage: #EEE5F2;          /* lawenda jasna (dawna szałwia) */
+  --sage-deep: #CDB4DA;     /* lawenda średnia */
+  --sage-ink: #6A4A7B;      /* lawenda ciemna, tekst */
+  --butter: #FDE5CB;        /* morela jasna (dawne masło) */
+  --butter-soft: #FEF3E6;
+  --butter-deep: #F8AE5B;   /* morela marki */
+  --cocoa: #48403E;         /* grafit marki: tekst */
+  --cocoa-2: #776B69;       /* tekst pomocniczy, kontrast AA */
+  --line: #F0E1EA;
+  --line-2: #E2CCDA;
+  --on-dark: #FFF5FA;
+  --on-dark-2: #DCCBD6;
+  --error: #B3264A;
 
-  --blk-1: #F9DCE3;
-  --blk-2: #ADC3A4;
-  --blk-3: #E07D98;
-  --blk-4: #E9D27F;
+  --blk-1: #FCE3EE;
+  --blk-2: #CDB4DA;
+  --blk-3: #EE7AAA;
+  --blk-4: #F8AE5B;
+
+  /* Gradient marki: lawenda, róż i morela z jasnym blaskiem */
+  --mesh: radial-gradient(70% 60% at 12% 18%, #FFF4E4 0%, rgba(255, 244, 228, 0) 60%),
+          radial-gradient(60% 55% at 88% 22%, #B79BDF 0%, rgba(183, 155, 223, 0) 70%),
+          radial-gradient(70% 60% at 70% 92%, #F38DB8 0%, rgba(243, 141, 184, 0) 70%),
+          radial-gradient(55% 50% at 8% 85%, #F8AE5B 0%, rgba(248, 174, 91, 0) 70%),
+          linear-gradient(160deg, #C7A4DA 0%, #E7A3C7 55%, #F7C08F 100%);
+  --grain: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22z%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.85%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200.5%200%200%200%200%200.5%200%200%200%200%200.5%200%200%200%200.9%200%22/%3E%3C/filter%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20filter%3D%22url(%23z)%22/%3E%3C/svg%3E");
 
   /* Kroje */
-  --font: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Tekst i interfejs: Avenir Next ma pośrednie grubości (500, 600, 700), więc etykiety nie robią się za ciężkie */
+  --font: "Avenir Next", Avenir, "Nunito Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font);
-  --display-stretch: 82%;
-  --display-bold: 650;
-  --display-light: 420;
-  --display-track: -0.035em;
+  /* Nagłówki i napis z logo w stopce: dokładnie Avenir Heavy (800) i Avenir Book (400) z brandbooka */
+  --font-brand: Avenir, "Avenir Next", "Nunito Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-script: "Snell Roundhand", "Great Vibes", cursive;
+  --display-stretch: 100%;
+  --display-bold: 800;
+  --display-light: 400;
+  --display-track: -0.022em;
 
   /* Skala tekstu */
   --fs-xs: 0.8125rem;
@@ -83,8 +136,8 @@
   --fs-base: 1.0625rem;
   --fs-lead: clamp(1.08rem, 1rem + 0.35vw, 1.28rem);
   --fs-h3: clamp(1.3rem, 1.12rem + 0.6vw, 1.62rem);
-  --fs-h2: clamp(2.2rem, 1.15rem + 3.4vw, 4.2rem);
-  --fs-hero: clamp(2.9rem, 0.9rem + 5vw, 5.5rem);
+  --fs-h2: clamp(2rem, 1.2rem + 2.5vw, 3.45rem);
+  --fs-hero: clamp(2.5rem, 1.2rem + 3vw, 3.95rem);
 
   /* Układ */
   --wrap: 1240px;
@@ -101,6 +154,8 @@
   --r-pill: 999px;
 
   --scallop: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50.00%207.00A7.72%207.72%200%200%201%2066.46%2010.27A7.72%207.72%200%200%201%2080.41%2019.59A7.72%207.72%200%200%201%2089.73%2033.54A7.72%207.72%200%200%201%2093.00%2050.00A7.72%207.72%200%200%201%2089.73%2066.46A7.72%207.72%200%200%201%2080.41%2080.41A7.72%207.72%200%200%201%2066.46%2089.73A7.72%207.72%200%200%201%2050.00%2093.00A7.72%207.72%200%200%201%2033.54%2089.73A7.72%207.72%200%200%201%2019.59%2080.41A7.72%207.72%200%200%201%2010.27%2066.46A7.72%207.72%200%200%201%207.00%2050.00A7.72%207.72%200%200%201%2010.27%2033.54A7.72%207.72%200%200%201%2019.59%2019.59A7.72%207.72%200%200%201%2033.54%2010.27A7.72%207.72%200%200%201%2050.00%207.00Z%22/%3E%3C/svg%3E");
+  /* Sześciokąt z logo: płaska góra i dół, rozciąga się do pudełka o proporcjach 2 : 1,732 */
+  --heks: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M25%200H75L100%2050L75%20100H25L0%2050Z%22/%3E%3C/svg%3E");
 }
 
 /* 3. Baza ----------------------------------------------------------------- */
@@ -237,6 +292,18 @@ p { text-wrap: pretty; }
 .band--rose { --band-bg: var(--pink); }
 .band--butter { --band-bg: var(--butter); }
 .band--dark { --band-bg: var(--cocoa); color: var(--on-dark); }
+/* Miękkie poświaty marki na pasach z nagłówkiem strony (program, panel kursantki) */
+.band--poswiata::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 70% at 0% 0%, rgba(255, 255, 255, 0.62) 0%, transparent 70%),
+    radial-gradient(42% 62% at 100% 100%, rgba(238, 122, 170, 0.2) 0%, transparent 70%),
+    radial-gradient(38% 52% at 74% 0%, rgba(248, 174, 91, 0.2) 0%, transparent 70%);
+}
+.band--poswiata > .wrap { position: relative; }
 
 .section-head {
   display: grid;
@@ -294,11 +361,11 @@ p { text-wrap: pretty; }
 .btn .ico { width: 1rem; height: 1rem; }
 
 .btn--dark { background: var(--cocoa); color: var(--on-dark); }
-.btn--dark:hover { background: #47353A; }
-.btn--light { background: var(--white); color: var(--cocoa); border-color: rgba(47, 35, 35, 0.12); }
-.btn--light:hover { border-color: rgba(47, 35, 35, 0.4); }
+.btn--dark:hover { background: #3E3537; }
+.btn--light { background: var(--white); color: var(--cocoa); border-color: rgba(72, 64, 62, 0.12); }
+.btn--light:hover { border-color: rgba(72, 64, 62, 0.4); }
 .btn--pink { background: var(--pink); color: var(--cocoa); }
-.btn--pink:hover { background: #F6C7D3; }
+.btn--pink:hover { background: #FFC1D8; }
 .btn--sm { min-height: 44px; padding: 0.55rem 1.1rem; font-size: 0.9375rem; }
 .btn--block { width: 100%; }
 
@@ -312,25 +379,48 @@ p { text-wrap: pretty; }
 }
 .link:hover { color: var(--rose-ink); }
 
-/* Naklejka w kształcie rozety: płaska, z falistym brzegiem */
+/* Jasna płytka w kształcie sześciokąta pod ikony marki (karty programów, menu, panel) */
+.heks-plytka {
+  --px: 19%;
+  --py: 15%;
+  position: relative;
+  display: block;
+  flex: none;
+  aspect-ratio: 2 / 1.732;
+  -webkit-mask: var(--heks) center / 100% 100% no-repeat;
+  mask: var(--heks) center / 100% 100% no-repeat;
+  background: rgba(255, 255, 255, 0.72);
+}
+/* Grafika w środku nie wpływa na rozmiar płytki: ma stałe marginesy w procentach */
+.heks-plytka > img {
+  position: absolute;
+  top: var(--py);
+  left: var(--px);
+  width: calc(100% - 2 * var(--px));
+  height: calc(100% - 2 * var(--py));
+  object-fit: contain;
+}
+
+/* Naklejka marki: sześciokąt z gradientem jak w logo, tekst pogrubioną kursywą jak "ruch ten sam" */
 .badge {
   display: inline-grid;
   place-items: center;
   width: 96px;
-  aspect-ratio: 1;
-  padding: 18px;
-  -webkit-mask: var(--scallop) center / contain no-repeat;
-  mask: var(--scallop) center / contain no-repeat;
-  background: var(--pink);
-  color: var(--cocoa);
+  aspect-ratio: 420 / 364;
+  padding: 4px 14px;
+  background: url("../assets/marka/heks.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 8px 14px rgba(72, 64, 62, 0.22));
+  color: #241E1F;
   font-size: 0.875rem;
-  font-weight: 650;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
   text-align: center;
 }
-.badge--rose { background: var(--pink); }
-.badge--butter { background: var(--butter-deep); }
+/* Warianty kolorów zostają w kodzie, wygląd jest jeden: sześciokąt marki */
+.badge--rose,
+.badge--butter { background-image: url("../assets/marka/heks.webp"); }
 
 
 /* 7. Menu: pływająca kapsuła --------------------------------------------- */
@@ -353,18 +443,18 @@ p { text-wrap: pretty; }
   height: var(--bar-h);
   margin-inline: auto;
   padding: 8px 8px 8px 16px;
-  border: 1px solid rgba(47, 35, 35, 0.08);
+  border: 1px solid rgba(72, 64, 62, 0.08);
   border-radius: var(--r-pill);
   background: rgba(255, 249, 248, 0.72);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
   backdrop-filter: blur(18px) saturate(1.4);
-  box-shadow: 0 10px 34px -22px rgba(47, 35, 35, 0.45);
+  box-shadow: 0 10px 34px -22px rgba(72, 64, 62, 0.45);
   pointer-events: auto;
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 .topbar.is-scrolled .topbar__bar {
   background: rgba(255, 249, 248, 0.9);
-  box-shadow: 0 14px 40px -24px rgba(47, 35, 35, 0.55);
+  box-shadow: 0 14px 40px -24px rgba(72, 64, 62, 0.55);
 }
 
 .brand {
@@ -374,7 +464,9 @@ p { text-wrap: pretty; }
   text-decoration: none;
   flex: none;
 }
-.brand__mark { width: 32px; height: 32px; }
+.brand__mark { width: auto; height: 30px; }
+.brand__logo { display: block; width: auto; height: 47px; }
+@media (max-width: 559px) { .brand__logo { height: 36px; } }
 .brand__text { display: grid; line-height: 1; }
 .brand__name {
   font-family: var(--font-display);
@@ -436,7 +528,7 @@ p { text-wrap: pretty; }
   padding: 1.1rem 1.1rem 1.25rem;
   border-radius: var(--r-l);
   background: var(--paper);
-  box-shadow: 0 30px 60px -30px rgba(47, 35, 35, 0.5);
+  box-shadow: 0 30px 60px -30px rgba(72, 64, 62, 0.5);
   pointer-events: auto;
   animation: arkusz 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -546,7 +638,7 @@ p { text-wrap: pretty; }
 
 .hero__title {
   font-size: var(--fs-hero);
-  line-height: 0.96;
+  line-height: 1.04;
   letter-spacing: var(--display-track);
   text-wrap: wrap;
 }
@@ -555,19 +647,19 @@ p { text-wrap: pretty; }
 .hero__l1 { font-weight: var(--display-bold); }
 .hero__l2 { font-weight: var(--display-light); }
 
-/* Pigułki w nagłówku: mata i podkowa zamiast kropek */
-.ipill {
-  display: inline-grid;
-  place-items: center;
-  width: 1.6em;
-  height: 0.78em;
-  margin-left: 0.14em;
-  border-radius: var(--r-pill);
-  vertical-align: 0.04em;
+.nw { white-space: nowrap; }
+@media (min-width: 560px) { .hero__w { display: block; } }
+/* Kropki na końcu linii nagłówka. Na komputerze łączą się liniami z kadrami, jak ścieżka w znaku Akademii. */
+.hero__dot {
+  display: inline-block;
+  width: 0.3em;
+  height: 0.3em;
+  margin-left: 0.17em;
+  border-radius: 50%;
+  vertical-align: 0.07em;
 }
-.ipill .ico { width: 0.5em; height: 0.5em; stroke-width: 1.5; }
-.ipill--pink { background: var(--pink); }
-.ipill--sage { background: var(--sage-deep); }
+.hero__dot--plum { background: var(--plum); }
+.hero__dot--apricot { background: var(--apricot); }
 
 .hero__lead {
   max-width: 44ch;
@@ -601,7 +693,7 @@ p { text-wrap: pretty; }
   font-size: var(--fs-sm);
   font-weight: 550;
 }
-.hero__facts .ico { color: var(--rose-ink); width: 1.05em; height: 1.05em; }
+.hero__facts .ico { color: var(--plum); width: 1.05em; height: 1.05em; }
 .hero__brand {
   margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
   font-size: var(--fs-sm);
@@ -624,10 +716,10 @@ p { text-wrap: pretty; }
   aspect-ratio: 9 / 16;
   overflow: hidden;
   border-radius: clamp(20px, 1.5vw + 12px, 30px);
-  background: var(--ballet);
-  box-shadow: 0 34px 60px -38px rgba(47, 35, 35, 0.5);
+  background: var(--mesh);
+  box-shadow: 0 34px 60px -38px rgba(72, 64, 62, 0.5);
 }
-.story--siodlo { transform: translateY(clamp(2rem, 1rem + 3vw, 4rem)); background: var(--sage); }
+.story--siodlo { transform: translateY(clamp(2rem, 1rem + 3vw, 4rem)); }
 .story picture { display: contents; }
 .story img { width: 100%; height: 100%; object-fit: cover; }
 .story__bars {
@@ -645,15 +737,15 @@ p { text-wrap: pretty; }
   height: 3px;
   overflow: hidden;
   border-radius: 2px;
-  background: rgba(47, 35, 35, 0.14);
+  background: rgba(72, 64, 62, 0.14);
 }
-.story__bars .is-done { background: rgba(47, 35, 35, 0.55); }
+.story__bars .is-done { background: rgba(72, 64, 62, 0.55); }
 .story__bars .is-run::after {
   content: "";
   position: absolute;
   inset: 0;
   width: 62%;
-  background: rgba(47, 35, 35, 0.55);
+  background: rgba(72, 64, 62, 0.55);
 }
 .story__top {
   position: absolute;
@@ -667,7 +759,9 @@ p { text-wrap: pretty; }
   font-size: clamp(0.62rem, 0.5rem + 0.3vw, 0.75rem);
   font-weight: 650;
 }
-.story__top .brand__mark { width: 22px; height: 22px; }
+.story__dot { flex: none; width: 22px; height: 22px; border-radius: 50%; }
+.story__dot--plum { background: var(--plum); }
+.story__dot--apricot { background: var(--apricot); }
 .story__top em { margin-left: auto; font-style: normal; font-weight: 500; color: var(--cocoa-2); }
 @media (max-width: 559px) {
   .story__top span { display: none; }
@@ -696,20 +790,52 @@ p { text-wrap: pretty; }
 }
 .story__cap span { font-size: clamp(0.66rem, 0.55rem + 0.3vw, 0.8rem); color: var(--cocoa-2); line-height: 1.3; }
 
+/* Naklejka w sześciokącie z gradientem marki */
 .hero__same {
   position: absolute;
   z-index: 3;
   left: 50%;
-  top: 44%;
-  width: clamp(80px, 60px + 4vw, 108px);
-  padding: 14px;
-  font-size: clamp(0.72rem, 0.6rem + 0.35vw, 0.9rem);
-  transform: translate(-50%, -50%) rotate(-10deg);
+  top: 45%;
+  display: grid;
+  place-items: center;
+  width: clamp(104px, 76px + 4.6vw, 146px);
+  aspect-ratio: 420 / 364;
+  background: url("../assets/marka/heks.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 14px 22px rgba(72, 64, 62, 0.28));
+  transform: translate(-50%, -50%);
+}
+.hero__same > span {
+  font-size: clamp(1.12rem, 0.78rem + 0.95vw, 1.68rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.84;
+  letter-spacing: -0.035em;
+  text-align: center;
+  color: #241E1F;
 }
 
+/* Linie od kropek do kadrów: rysuje je skrypt na podstawie położenia elementów */
+.hero__grid { position: relative; }
+.hero__linie {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.hero__linia { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.hero__linia--plum { stroke: var(--plum); }
+.hero__linia--apricot { stroke: var(--apricot); }
+.hero__pin { fill: var(--plum); transition: opacity 0.3s ease; }
+.hero__linie.is-ciasno { visibility: hidden; }
+
 @media (min-width: 1080px) {
-  .hero__grid { grid-template-columns: 1.22fr 1fr; gap: 3.5rem; }
+  .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); column-gap: clamp(5.5rem, 2rem + 6.5vw, 9rem); }
   .hero__visual { margin-inline: 0; justify-self: end; }
+  .hero__linie { display: block; }
 }
 
 
@@ -745,7 +871,7 @@ p { text-wrap: pretty; }
   line-height: 1.2;
   color: var(--cocoa-2);
   text-decoration: line-through;
-  text-decoration-color: rgba(224, 125, 152, 0.85);
+  text-decoration-color: rgba(231, 117, 164, 0.85);
   text-decoration-thickness: 2px;
 }
 .fix__now {
@@ -845,22 +971,40 @@ p { text-wrap: pretty; }
 .prog:hover { transform: translateY(-4px); }
 .prog--sage { --prog-bg: var(--sage); --prog-deep: var(--sage-deep); }
 .prog--butter { --prog-bg: var(--butter); --prog-deep: var(--butter-deep); }
+/* Miękka poświata w rogu karty zamiast twardego kształtu, jak w "łagodnych mixach" marki */
 .prog::before {
   content: "";
   position: absolute;
-  top: -84px;
-  right: -84px;
-  width: 260px;
-  aspect-ratio: 1;
-  -webkit-mask: var(--scallop) center / contain no-repeat;
-  mask: var(--scallop) center / contain no-repeat;
-  background: var(--prog-deep);
-  opacity: 0.55;
+  inset: 0;
   z-index: -1;
-  transition: transform 0.8s cubic-bezier(0.3, 0.8, 0.2, 1);
+  background:
+    radial-gradient(75% 60% at 102% -4%, var(--prog-deep) 0%, transparent 70%),
+    radial-gradient(60% 45% at -6% 104%, rgba(255, 255, 255, 0.7) 0%, transparent 70%);
+  opacity: 0.85;
+  transition: opacity 0.6s ease;
 }
-.prog:hover::before { transform: rotate(18deg); }
-.prog__top { display: flex; justify-content: space-between; align-items: flex-start; }
+.prog:hover::before { opacity: 1; }
+.prog::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--grain);
+  background-size: 160px;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.prog__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+/* Ikona marki na jasnym sześciokącie: echo logo, w którym znak siedzi w sześciokącie */
+.prog__plate {
+  --px: 16%;
+  --py: 12%;
+  width: clamp(136px, 100px + 4.4vw, 176px);
+  background: rgba(255, 255, 255, 0.66);
+  transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+.prog:hover .prog__plate { transform: rotate(-6deg) scale(1.03); }
 .prog__icon {
   width: 60px;
   height: 60px;
@@ -883,7 +1027,7 @@ p { text-wrap: pretty; }
 }
 .prog__body { display: grid; gap: 0.8rem; margin-top: auto; }
 .prog__name {
-  font-family: var(--font-display);
+  font-family: var(--font-brand);
   font-size: clamp(1.75rem, 1.35rem + 1vw, 2.3rem);
   font-weight: var(--display-bold);
   font-stretch: var(--display-stretch);
@@ -910,9 +1054,9 @@ p { text-wrap: pretty; }
   mask: var(--scallop) center / contain no-repeat;
   background: var(--lv, var(--rose));
 }
-.level-chip--step { --lv: #EFA3B6; }
-.level-chip--klus { --lv: #8FA685; }
-.level-chip--galop { --lv: #E2C25E; }
+.level-chip--step { --lv: #F99BBF; }
+.level-chip--klus { --lv: #B38EC1; }
+.level-chip--galop { --lv: #FAB569; }
 .level-chip--soon { background: rgba(255, 255, 255, 0.45); color: var(--cocoa-2); }
 .prog__foot {
   display: flex;
@@ -920,7 +1064,7 @@ p { text-wrap: pretty; }
   justify-content: space-between;
   gap: 1rem;
   padding-top: 0.9rem;
-  border-top: 1px solid rgba(47, 35, 35, 0.12);
+  border-top: 1px solid rgba(72, 64, 62, 0.12);
   font-size: var(--fs-sm);
 }
 @media (min-width: 900px) {
@@ -980,7 +1124,7 @@ p { text-wrap: pretty; }
   height: var(--dh);
   border-radius: 46px;
   background: var(--white);
-  box-shadow: 0 0 0 1px rgba(47, 35, 35, 0.08), 0 40px 70px -40px rgba(47, 35, 35, 0.6);
+  box-shadow: 0 0 0 1px rgba(72, 64, 62, 0.08), 0 40px 70px -40px rgba(72, 64, 62, 0.6);
   transition: transform 0.75s cubic-bezier(0.65, 0, 0.25, 1);
 }
 .device::before {
@@ -1099,7 +1243,7 @@ p { text-wrap: pretty; }
   place-items: center;
   width: 46px;
   height: 46px;
-  border: 1px solid rgba(47, 35, 35, 0.14);
+  border: 1px solid rgba(72, 64, 62, 0.14);
   border-radius: 50%;
   background: var(--white);
   color: var(--cocoa);
@@ -1160,7 +1304,7 @@ p { text-wrap: pretty; }
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(47, 35, 35, 0.18);
+  background: rgba(72, 64, 62, 0.18);
 }
 
 .seg {
@@ -1170,7 +1314,7 @@ p { text-wrap: pretty; }
   padding: 4px;
   border-radius: var(--r-pill);
   background: rgba(255, 255, 255, 0.75);
-  box-shadow: inset 0 0 0 1px rgba(47, 35, 35, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(72, 64, 62, 0.08);
 }
 .seg__thumb {
   position: absolute;
@@ -1275,7 +1419,7 @@ p { text-wrap: pretty; }
   padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
   border-radius: var(--r-l);
   background: var(--white);
-  box-shadow: 0 24px 50px -36px rgba(47, 35, 35, 0.45);
+  box-shadow: 0 24px 50px -36px rgba(72, 64, 62, 0.45);
 }
 .form[hidden] { display: none; }
 .field { display: grid; gap: 0.45rem; }
@@ -1289,12 +1433,12 @@ p { text-wrap: pretty; }
   background: var(--paper);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
-.input::placeholder { color: #A89293; }
+.input::placeholder { color: #A2939E; }
 .input:focus {
   outline: none;
   border-color: var(--rose);
   background: var(--white);
-  box-shadow: 0 0 0 4px rgba(224, 125, 152, 0.18);
+  box-shadow: 0 0 0 4px rgba(231, 117, 164, 0.18);
 }
 .input[aria-invalid="true"] { border-color: var(--error); }
 .check {
@@ -1346,7 +1490,7 @@ p { text-wrap: pretty; }
   font-weight: 650;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: rgba(47, 35, 35, 0.12);
+  color: rgba(72, 64, 62, 0.12);
 }
 .person__photo figcaption {
   position: absolute;
@@ -1389,7 +1533,7 @@ p { text-wrap: pretty; }
 }
 .price__value { display: flex; align-items: baseline; gap: 0.35rem; margin-top: 0.25rem; }
 .price__amount {
-  font-family: var(--font-display);
+  font-family: var(--font-brand);
   font-stretch: 80%;
   font-size: clamp(3.4rem, 2.8rem + 2vw, 4.6rem);
   font-weight: var(--display-bold);
@@ -1411,7 +1555,7 @@ p { text-wrap: pretty; }
 .price .btn { margin-top: auto; }
 .price--featured { background: var(--cocoa); color: var(--on-dark); }
 .price--featured .price__note { color: var(--on-dark-2); }
-.price--featured .price__list { border-top-color: rgba(255, 243, 245, 0.16); }
+.price--featured .price__list { border-top-color: rgba(255, 243, 247, 0.16); }
 .price--featured .price__list .ico { color: var(--pink); }
 .price__badge {
   position: absolute;
@@ -1465,18 +1609,20 @@ p { text-wrap: pretty; }
   .faq-grid__head { position: sticky; top: calc(var(--top) + var(--bar-h) + 2.5rem); align-self: start; }
 }
 
-/* 9.10 Zachęta na koniec */
+/* 9.10 Zachęta na koniec: gradient "łagodne mixy" z materiałów marki */
+.cta {
+  background: url("../assets/marka/mix.webp") 22% 55% / cover no-repeat, #B18BE6;
+  color: var(--white);
+}
 .cta::before {
   content: "";
   position: absolute;
-  right: -12%;
-  top: -40%;
-  width: min(760px, 120vw);
-  aspect-ratio: 1;
-  -webkit-mask: var(--scallop) center / contain no-repeat;
-  mask: var(--scallop) center / contain no-repeat;
-  background: var(--ballet);
-  opacity: 0.75;
+  inset: 0;
+  background: var(--grain);
+  background-size: 160px;
+  opacity: 0.1;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
 }
 .cta__inner { position: relative; display: grid; gap: 2rem; }
 .cta__title {
@@ -1485,8 +1631,22 @@ p { text-wrap: pretty; }
   font-weight: var(--display-bold);
   line-height: 0.94;
   letter-spacing: -0.045em;
+  text-shadow: 0 2px 34px rgba(96, 52, 150, 0.35);
 }
-.cta__side { display: grid; gap: 1.25rem; justify-items: start; max-width: 36ch; }
+/* Biała karta jak podpisy w kadrach z makiety: tekst zawsze czytelny na gradiencie */
+.cta__side {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+  max-width: 40ch;
+  padding: clamp(1.25rem, 0.9rem + 1.2vw, 1.9rem);
+  border-radius: var(--r-l);
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--cocoa);
+  box-shadow: 0 30px 60px -36px rgba(72, 40, 110, 0.55);
+}
 .cta__side p { font-size: var(--fs-lead); line-height: 1.5; }
 @media (min-width: 960px) {
   .cta__inner { grid-template-columns: 1.3fr 0.7fr; align-items: end; }
@@ -1516,18 +1676,41 @@ p { text-wrap: pretty; }
   transition: background-color 0.2s ease;
 }
 .social a:hover { background: var(--pink); }
+/* Szerokość napisu liczona od szerokości kontenera, żeby nigdy nie wychodził poza stronę */
+.footer > .wrap { container-type: inline-size; }
 .footer__word {
-  margin: clamp(2.5rem, 2rem + 3vw, 4.5rem) 0 clamp(0.5rem, 1vw, 1rem);
+  display: grid;
+  justify-items: start;
+  margin: clamp(2.5rem, 2rem + 3vw, 4.5rem) 0 clamp(0.75rem, 1.5vw, 1.5rem);
   overflow: hidden;
-  font-family: var(--font-display);
-  font-stretch: 75%;
-  font-size: clamp(3.2rem, 0.4rem + 14.2vw, 15.5rem);
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: -0.055em;
+  font-size: clamp(2.6rem, 0.4rem + 10.6vw, 11rem);
+  font-size: calc(100cqi / 7.6);
+  font-family: var(--font-brand);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
   white-space: nowrap;
-  color: var(--ballet);
+  color: var(--pink);
   user-select: none;
+}
+.footer__word > span {
+  background: linear-gradient(95deg, #F8BCD5 0%, #EDB6D8 42%, #DDBDE6 68%, #FBCB98 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.footer__word b { font-weight: 800; }
+.footer__word span { font-weight: 400; }
+.footer__word i {
+  justify-self: end;
+  margin: -0.42em 0.05em 0 0;
+  padding-right: 0.1em;
+  font-family: var(--font-script);
+  font-size: 0.92em;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--sage-deep);
 }
 .footer__bottom {
   display: flex;
@@ -1559,7 +1742,7 @@ p { text-wrap: pretty; }
   background: rgba(255, 255, 255, 0.9);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
   backdrop-filter: blur(16px) saturate(1.4);
-  box-shadow: 0 0 0 1px rgba(47, 35, 35, 0.07), 0 18px 40px -20px rgba(47, 35, 35, 0.45);
+  box-shadow: 0 0 0 1px rgba(72, 64, 62, 0.07), 0 18px 40px -20px rgba(72, 64, 62, 0.45);
   transform: translateY(calc(100% + 30px));
   transition: transform 0.45s cubic-bezier(0.3, 0.8, 0.2, 1);
 }
@@ -1614,8 +1797,8 @@ p { text-wrap: pretty; }
   to { opacity: 1; transform: translateY(clamp(2rem, 1rem + 3vw, 4rem)); }
 }
 @keyframes naklejka {
-  from { opacity: 0; transform: translate(-50%, -50%) rotate(-40deg) scale(0.6); }
-  to { opacity: 1; transform: translate(-50%, -50%) rotate(-10deg) scale(1); }
+  from { opacity: 0; transform: translate(-50%, -50%) rotate(-30deg) scale(0.6); }
+  to { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
 }
 @keyframes relacja {
   from { width: 0; }
@@ -1691,6 +1874,15 @@ button.menu__item {
   background: var(--white);
 }
 .fly__icon .ico { width: 22px; height: 22px; stroke-width: 1.6; }
+.fly__icon--art {
+  --px: 15%;
+  --py: 12%;
+  display: block;
+  width: 54px;
+  height: auto;
+  border-radius: 0;
+  background: var(--white);
+}
 .fly__text { display: grid; gap: 1px; line-height: 1.25; }
 .fly__text strong { font-size: 0.95rem; font-weight: 650; }
 .fly__text span { font-size: var(--fs-xs); color: var(--cocoa-2); }
@@ -1712,7 +1904,7 @@ button.menu__item {
     padding: 0.6rem;
     border-radius: var(--r-l);
     background: var(--paper);
-    box-shadow: 0 0 0 1px rgba(47, 35, 35, 0.06), 0 30px 60px -28px rgba(47, 35, 35, 0.5);
+    box-shadow: 0 0 0 1px rgba(72, 64, 62, 0.06), 0 30px 60px -28px rgba(72, 64, 62, 0.5);
     animation: arkusz 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }
@@ -1788,11 +1980,17 @@ button.menu__item {
   padding: 1.4rem;
   border-radius: var(--r-l);
   background: var(--white);
-  box-shadow: 0 34px 60px -38px rgba(47, 35, 35, 0.55);
+  box-shadow: 0 34px 60px -38px rgba(72, 64, 62, 0.55);
   transform: rotate(-2.5deg);
 }
 .ticket__head { display: flex; align-items: center; gap: 0.8rem; }
-.ticket__head .prog__icon { width: 52px; height: 52px; padding: 12px; background: var(--ballet-soft); }
+.ticket__plate {
+  --px: 15%;
+  --py: 12%;
+  width: 68px;
+  background: var(--ballet-soft);
+}
+.prog-band--sage .ticket__plate { background: var(--sage); }
 .ticket__head strong { display: block; font-size: 1.02rem; line-height: 1.25; }
 .ticket__head span span { font-size: var(--fs-xs); color: var(--cocoa-2); }
 .ticket__bar { display: flex; gap: 4px; }
@@ -1954,7 +2152,7 @@ button.menu__item {
   border-radius: var(--r-l);
   background: var(--ballet-soft);
 }
-.extra--sage { background: #EEF3EB; }
+.extra--sage { background: #F5EEF9; }
 .extra--butter { background: var(--butter-soft); }
 .extra__icon {
   display: grid;
@@ -1996,33 +2194,60 @@ button.menu__item {
   font-weight: 700;
 }
 .voucher__card { position: relative; justify-self: center; width: min(100%, 360px); }
+/* Voucher w barwach marki: gradient "łagodne mixy", biały jednorożec, kursywa jak Snell Roundhand */
 .vcard {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  gap: 0.6rem;
-  padding: 1.5rem;
+  gap: 0.55rem;
+  padding: 1.5rem 1.6rem 1.4rem;
+  overflow: hidden;
   border-radius: 24px;
-  background: linear-gradient(135deg, var(--pink), var(--ballet));
-  box-shadow: 0 30px 50px -32px rgba(47, 35, 35, 0.55);
+  background: url("../assets/marka/mix.webp") 72% 40% / cover no-repeat, #B18BE6;
+  color: var(--white);
+  box-shadow: 0 30px 50px -32px rgba(72, 40, 110, 0.6);
   transform: rotate(3deg);
 }
-.vcard__top { display: flex; align-items: center; gap: 0.5rem; font-size: var(--fs-xs); font-weight: 650; }
-.vcard__top .brand__mark { width: 26px; height: 26px; }
-.vcard__label { margin-top: 1.5rem; font-size: var(--fs-sm); color: var(--cocoa-2); }
+.vcard::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -3%;
+  bottom: -12%;
+  width: 46%;
+  aspect-ratio: 760 / 890;
+  -webkit-mask: url("../assets/marka/jednorozec.webp") center / contain no-repeat;
+  mask: url("../assets/marka/jednorozec.webp") center / contain no-repeat;
+  background: rgba(255, 255, 255, 0.6);
+}
+.vcard__top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.vcard__logo { width: auto; height: 30px; filter: brightness(0) invert(1); }
+.vcard__label {
+  margin-top: 1.4rem;
+  font-family: var(--font-script);
+  font-size: 2.1rem;
+  line-height: 1;
+  text-shadow: 0 2px 18px rgba(96, 52, 150, 0.35);
+}
 .vcard__name {
-  font-family: var(--font-display);
-  font-stretch: var(--display-stretch);
+  max-width: 11ch;
+  font-family: var(--font-brand);
   font-size: 2rem;
   font-weight: var(--display-bold);
   line-height: 1;
   letter-spacing: -0.03em;
+  text-shadow: 0 2px 22px rgba(96, 52, 150, 0.35);
 }
 .vcard__code {
-  margin-top: 1rem;
-  padding-top: 0.8rem;
-  border-top: 1px dashed rgba(47, 35, 35, 0.3);
+  justify-self: start;
+  margin-top: 0.9rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--cocoa);
   font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 .vcard__badge { position: absolute; top: -22px; right: -14px; width: 84px; font-size: 0.78rem; transform: rotate(-10deg); }
 @media (min-width: 960px) { .voucher { grid-template-columns: 1.1fr 0.9fr; } }
@@ -2063,15 +2288,12 @@ button.menu__item {
   background: rgba(255, 255, 255, 0.75);
 }
 .value__icon {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-bottom: 0.4rem;
-  border-radius: 50%;
-  background: var(--pink);
+  --px: 14%;
+  --py: 11%;
+  width: 108px;
+  margin: -0.2rem 0 0.5rem -0.3rem;
+  background: var(--ballet);
 }
-.value__icon .ico { width: 24px; height: 24px; stroke-width: 1.6; }
 .value p { color: var(--cocoa-2); }
 @media (min-width: 720px) { .values { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1080px) { .values { grid-template-columns: repeat(4, 1fr); } }
@@ -2090,13 +2312,17 @@ button.menu__item {
 }
 .section .process__step { background: var(--ballet-soft); }
 .process__num {
+  justify-self: start;
   font-family: var(--font-display);
-  font-stretch: 78%;
   font-size: 3.4rem;
-  font-weight: var(--display-bold);
+  font-weight: 900;
   line-height: 0.9;
   letter-spacing: -0.04em;
-  color: var(--rose);
+  color: var(--plum);
+  background: linear-gradient(135deg, var(--apricot) 0%, var(--brand-pink) 48%, var(--lavender) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .process__step p { color: var(--cocoa-2); }
 @media (min-width: 720px) { .process { grid-template-columns: repeat(2, 1fr); } }
@@ -2112,7 +2338,28 @@ button.menu__item {
 }
 .sister__copy { display: grid; gap: 1.1rem; justify-items: start; max-width: 60ch; }
 .sister__kicker { font-size: var(--fs-sm); font-weight: 650; color: var(--rose-ink); }
-.sister__badge { position: absolute; top: 1.25rem; right: 1.25rem; width: clamp(80px, 9vw, 120px); transform: rotate(12deg); }
+/* Logo GOT'S for Horses (głowa konia i napis) na białej karcie, w oryginalnych barwach marki */
+.sister__logo {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.9rem, 0.6rem + 1vw, 1.4rem);
+  justify-self: center;
+  margin-top: 1.75rem;
+  padding: clamp(1.4rem, 1rem + 2vw, 2.4rem) clamp(1.8rem, 1rem + 3vw, 3rem);
+  border-radius: var(--r-l);
+  background: var(--white);
+  box-shadow: 0 30px 60px -40px rgba(72, 64, 62, 0.5);
+  text-decoration: none;
+  transform: rotate(-3deg);
+  transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.2, 1), box-shadow 0.6s ease;
+}
+.sister__logo:hover { transform: rotate(0deg) translateY(-3px); box-shadow: 0 36px 64px -38px rgba(72, 64, 62, 0.55); }
+.sister__glowa { width: auto; height: clamp(92px, 64px + 5.4vw, 150px); }
+.sister__napis { width: clamp(170px, 120px + 9vw, 270px); height: auto; }
+@media (min-width: 840px) {
+  .sister { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; }
+  .sister__logo { margin: 0 clamp(0rem, 3vw, 3rem) 0 0; }
+}
 
 /* 12.11 Strona pytań: wyszukiwarka i kategorie */
 .faq-tools { display: grid; gap: 1rem; margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
@@ -2141,7 +2388,7 @@ button.menu__item {
   font-size: 1.05rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.search input:focus { outline: none; border-color: var(--rose); box-shadow: 0 0 0 4px rgba(224, 125, 152, 0.18); }
+.search input:focus { outline: none; border-color: var(--rose); box-shadow: 0 0 0 4px rgba(231, 117, 164, 0.18); }
 .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .filters button {
   padding: 0.5rem 1rem;
@@ -2178,7 +2425,7 @@ button.menu__item {
   padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
   border-radius: var(--band-r);
   background: var(--white);
-  box-shadow: 0 0 0 1px rgba(47, 35, 35, 0.06), 0 40px 70px -46px rgba(47, 35, 35, 0.55);
+  box-shadow: 0 0 0 1px rgba(72, 64, 62, 0.06), 0 40px 70px -46px rgba(72, 64, 62, 0.55);
 }
 @media (min-width: 1080px) {
   .signup { grid-template-columns: 1fr minmax(420px, 520px); }
@@ -2283,7 +2530,7 @@ button.menu__item {
 .rec--butter { --rec-bg: var(--butter); --rec-deep: var(--butter-deep); }
 .rec__label { font-size: var(--fs-xs); font-weight: 650; color: var(--cocoa-2); }
 .rec__name {
-  font-family: var(--font-display);
+  font-family: var(--font-brand);
   font-stretch: var(--display-stretch);
   font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.3rem);
   font-weight: var(--display-bold);
@@ -2335,19 +2582,18 @@ button.menu__item {
   bottom: -16%;
   width: min(560px, 82vw);
   aspect-ratio: 596 / 486;
-  background: url(../assets/img/konie/kon-sylwetka.svg) left bottom / contain no-repeat;
-  opacity: 0.85;
+  -webkit-mask: url(../assets/img/konie/kon-sylwetka.svg) left bottom / contain no-repeat;
+  mask: url(../assets/img/konie/kon-sylwetka.svg) left bottom / contain no-repeat;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.12));
   pointer-events: none;
 }
 .cta__inner { z-index: 1; }
 /* Wzór z konikami, podkowami i rozetami w pasie cennika */
 .band--wzor {
-  background-image: linear-gradient(rgba(249, 220, 227, 0.52), rgba(249, 220, 227, 0.52)), url(../assets/img/konie/wzor-konie.svg);
+  background-image: linear-gradient(rgba(253, 226, 237, 0.74), rgba(253, 226, 237, 0.74)), url(../assets/img/konie/wzor-konie.svg);
   background-size: auto, 200px 180px;
 }
-/* Znak z głową konia przy siostrzanej marce */
-.sister__kon { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: var(--ballet); transform: rotate(-6deg); box-shadow: 0 12px 26px -16px rgba(47, 35, 35, 0.5); }
-.sister__kon img { width: 74%; height: auto; }
+
 /* Koń na planie parkuru: lekki kłus w miejscu */
 @media (prefers-reduced-motion: no-preference) {
   .course__kon { animation: kon-klus 0.5s ease-in-out infinite alternate; }
@@ -2361,3 +2607,10 @@ button.menu__item {
   .person { grid-template-columns: 1fr; align-items: start; gap: 1.1rem; }
   .person__photo { width: 100%; aspect-ratio: 4 / 3; }
 }
+
+/* 15. Kroje marki na nagłówkach ---------------------------------------------------------------- */
+/* Tytuły w grubościach z brandbooka (Heavy 800 i Book 400) dostają klasyczny Avenir; na końcu pliku, żeby wygrały z regułami wyżej */
+.h2,
+.hero__title,
+.page-title,
+.cta__title { font-family: var(--font-brand); }

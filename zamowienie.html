@@ -14,7 +14,7 @@
   <meta property="og:locale" content="pl_PL">
   <meta property="og:title" content="Zamówienie w Akademii Mocy Jeździeckich">
   <meta property="og:description" content="Status zamówienia i dostęp do programu.">
-  <meta property="og:image" content="https://dominikszewczyk224180.github.io/AkademiaMocy/assets/og.png">
+  <meta property="og:image" content="https://dominikszewczyk224180.github.io/AkademiaMocy/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
@@ -25,7 +25,6 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="preload" href="assets/fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/sklep.css">
 </head>
@@ -78,8 +77,7 @@
   <header class="topbar" data-header>
     <div class="topbar__bar">
       <a class="brand" href="index.html" aria-label="Akademia Mocy Jeździeckich, strona główna">
-        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.00 3.50A3.67 3.67 0 0 1 27.16 5.13A3.67 3.67 0 0 1 32.90 9.71A3.67 3.67 0 0 1 36.09 16.33A3.67 3.67 0 0 1 36.09 23.67A3.67 3.67 0 0 1 32.90 30.29A3.67 3.67 0 0 1 27.16 34.87A3.67 3.67 0 0 1 20.00 36.50A3.67 3.67 0 0 1 12.84 34.87A3.67 3.67 0 0 1 7.10 30.29A3.67 3.67 0 0 1 3.91 23.67A3.67 3.67 0 0 1 3.91 16.33A3.67 3.67 0 0 1 7.10 9.71A3.67 3.67 0 0 1 12.84 5.13A3.67 3.67 0 0 1 20.00 3.50Z" fill="#E07D98"/><circle cx="20" cy="20" r="8.6" fill="#FFF9F8"/><circle cx="20" cy="20" r="3.2" fill="#2F2323"/></svg>
-        <span class="brand__text"><span class="brand__name">Akademia Mocy</span><span class="brand__sub">Jeździeckich</span></span>
+        <img class="brand__logo" src="assets/marka/logo.svg" width="657" height="197" alt="">
       </a>
       <nav class="menu" id="menu" aria-label="Główna">
         <div class="menu__links" data-menu-links>
@@ -87,9 +85,9 @@
           <div class="menu__drop" data-drop>
             <button class="menu__item menu__drop-btn" type="button" aria-expanded="false" aria-controls="menu-programy" data-nav="programy" data-spy="programy" data-drop-btn>Programy<svg class="ico menu__chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
             <div class="menu__flyout" id="menu-programy" data-drop-panel>
-              <a class="fly fly--pink" href="program-ogolny.html"><span class="fly__icon"><svg class="ico" aria-hidden="true"><use href="#i-podkowa"/></svg></span><span class="fly__text"><strong>Ogólny program dla jeźdźców</strong><span>Siła i&nbsp;równowaga na cały sezon, 25&#8288;-&#8288;35&nbsp;min</span></span></a>
-              <a class="fly fly--sage" href="program-gimnastyka.html"><span class="fly__icon"><svg class="ico" aria-hidden="true"><use href="#i-wstazka"/></svg></span><span class="fly__text"><strong>Gimnastyka dla jeźdźców</strong><span>Ruch bez blokad i&nbsp;symetryczny dosiad, 20&#8288;-&#8288;30&nbsp;min</span></span></a>
-              <a class="fly fly--butter" href="program-poranne-moce.html"><span class="fly__icon"><svg class="ico" aria-hidden="true"><use href="#i-slonce"/></svg></span><span class="fly__text"><strong>Poranne Moce Jeździeckie</strong><span>10&nbsp;minut każdego ranka, 10&#8288;-&#8288;15&nbsp;min</span></span></a>
+              <a class="fly fly--pink" href="program-ogolny.html"><span class="fly__icon fly__icon--art heks-plytka" aria-hidden="true"><img class="fly__art" src="assets/marka/ikony/skok.webp" width="376" height="337" alt="" loading="lazy" decoding="async"></span><span class="fly__text"><strong>Ogólny program dla jeźdźców</strong><span>Siła i&nbsp;równowaga na cały sezon, 25&#8288;-&#8288;35&nbsp;min</span></span></a>
+              <a class="fly fly--sage" href="program-gimnastyka.html"><span class="fly__icon fly__icon--art heks-plytka" aria-hidden="true"><img class="fly__art" src="assets/marka/ikony/kon-klus.webp" width="372" height="281" alt="" loading="lazy" decoding="async"></span><span class="fly__text"><strong>Gimnastyka dla jeźdźców</strong><span>Ruch bez blokad i&nbsp;symetryczny dosiad, 20&#8288;-&#8288;30&nbsp;min</span></span></a>
+              <a class="fly fly--butter" href="program-poranne-moce.html"><span class="fly__icon fly__icon--art heks-plytka" aria-hidden="true"><img class="fly__art" src="assets/marka/ikony/szczotki.webp" width="365" height="271" alt="" loading="lazy" decoding="async"></span><span class="fly__text"><strong>Poranne Moce Jeździeckie</strong><span>10&nbsp;minut każdego ranka, 10&#8288;-&#8288;15&nbsp;min</span></span></a>
               <a class="fly fly--plain" href="lista.html"><span class="fly__text"><strong>Nie wiesz, który wybrać?</strong><span>Odpowiedz na kilka pytań, dobierzemy program</span></span></a>
             </div>
           </div>
@@ -134,8 +132,7 @@
       <div class="footer__grid">
         <div class="footer__brand">
           <a class="brand" href="index.html" aria-label="Akademia Mocy Jeździeckich, strona główna">
-            <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.00 3.50A3.67 3.67 0 0 1 27.16 5.13A3.67 3.67 0 0 1 32.90 9.71A3.67 3.67 0 0 1 36.09 16.33A3.67 3.67 0 0 1 36.09 23.67A3.67 3.67 0 0 1 32.90 30.29A3.67 3.67 0 0 1 27.16 34.87A3.67 3.67 0 0 1 20.00 36.50A3.67 3.67 0 0 1 12.84 34.87A3.67 3.67 0 0 1 7.10 30.29A3.67 3.67 0 0 1 3.91 23.67A3.67 3.67 0 0 1 3.91 16.33A3.67 3.67 0 0 1 7.10 9.71A3.67 3.67 0 0 1 12.84 5.13A3.67 3.67 0 0 1 20.00 3.50Z" fill="#E07D98"/><circle cx="20" cy="20" r="8.6" fill="#FFF9F8"/><circle cx="20" cy="20" r="3.2" fill="#2F2323"/></svg>
-            <span class="brand__text"><span class="brand__name">Akademia Mocy</span><span class="brand__sub">Jeździeckich</span></span>
+            <img class="brand__logo" src="assets/marka/logo.svg" width="657" height="197" alt="">
           </a>
           <p>Treningi dla jeźdźców, które czuć w&nbsp;siodle.</p>
           <div class="social">
@@ -173,7 +170,7 @@
           </ul>
         </nav>
       </div>
-      <p class="footer__word" aria-hidden="true">Akademia Mocy</p>
+      <p class="footer__word" aria-hidden="true"><span><b>akademia</b> <span>mocy</span></span><i>jeździeckich</i></p>
       <div class="footer__bottom">
         <p>© <span data-rok>2026</span> Akademia Mocy Jeździeckich. Wersja demonstracyjna, treści i&nbsp;ceny są przykładowe.</p>
       </div>

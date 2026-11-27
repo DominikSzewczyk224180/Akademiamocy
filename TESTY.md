@@ -23,7 +23,7 @@ https://dominikszewczyk224180.github.io/AkademiaMocy/trening.html?test=1&diag=1
 
 | Nr | Co zrobić | Co powinno się stać |
 |---|---|---|
-| 1 | Otwórz link, dotknij „Zaczynamy” | Film rusza w ciągu sekundy, przy 3, 2, 1 słychać sygnały, w rogu zielony napis „Ekran nie zgaśnie” |
+| 1 | Otwórz link, dotknij „Zaczynamy” | Film rusza w ciągu sekundy, przy 3, 2, 1 słychać sygnały, w rogu fioletowy napis „Ekran nie zgaśnie” |
 | 2 | Połóż telefon i nie dotykaj go przez 90 sekund | Ekran cały czas świeci, trening idzie dalej |
 | 3 | W trakcie ćwiczenia obróć telefon poziomo, potem z powrotem | W poziomie film na cały ekran, licznik i nazwa na wierzchu. Licznik nie staje, film nie startuje od nowa. W pionie wraca zwykły widok |
 | 4 | W poziomie dotknij ekranu | Pojawia się sterowanie, po 3 sekundach znika |
@@ -31,7 +31,7 @@ https://dominikszewczyk224180.github.io/AkademiaMocy/trening.html?test=1&diag=1
 | 6 | Patrz na kartę „Następne” | Zgadza się z planem ze startu. W poziomie karta pojawia się w ostatnich 10 sekundach ćwiczenia i w przerwach |
 | 7 | Przy kocim grzbiecie | Licznik pokazuje „8×” i przycisk „Gotowe, dalej” (w trybie testowym ćwiczenie przejdzie też samo po 8 s) |
 | 8 | Przy ptaku-psie, prawa strona | Film jest odbity lustrzanie, przed nim jest „Zmień stronę” |
-| 9 | Wyjdź do ekranu głównego na 10 sekund i wróć | Trening wstrzymany z napisem, że aplikacja była w tle. „Wznów” działa, napis „Ekran nie zgaśnie” znowu zielony |
+| 9 | Wyjdź do ekranu głównego na 10 sekund i wróć | Trening wstrzymany z napisem, że aplikacja była w tle. „Wznów” działa, napis „Ekran nie zgaśnie” znowu fioletowy |
 | 10 | Włącz tryb niskiego zużycia energii i zacznij od nowa | Jeśli film nie ruszy sam, widać „Dotknij, aby włączyć film”. Po dotknięciu film gra, licznik leci cały czas |
 | 11 | Na starcie wybierz „Sygnały i głos” | Polski głos zapowiada ćwiczenia i przerwy. Jeśli telefon nie ma polskiego głosu, zostają sygnały |
 | 12 | W połowie treningu odśwież stronę | Na starcie pojawia się „Kontynuuj”, które wraca do tego ćwiczenia |
@@ -126,3 +126,28 @@ Zacznij od `https://dominikszewczyk224180.github.io/AkademiaMocy/cennik.html`. C
 
 Co sprawdziły testy automatyczne etapu 5 (29 sprawdzeń): przejście z cennika do koszyka, walidacja formularza, kod rabatowy, błędny i odrzucony BLIK, ponowna płatność, odblokowanie programu i nowe konto, panel i mapa po zakupie (14 przeszkód), konto z zamówieniem, wylogowanie i logowanie tym samym adresem, nieznany adres, zakup vouchera, PDF vouchera, aktywacja z nowym kontem, zakładki programów, ponowna aktywacja tego samego kodu, przypomnienie o końcu dostępu, przedłużenie z kolejnym okresem, „Kup ten program” na stronie programu, brak błędów JavaScript i brakujących plików.
 | Z12 | Konto demo, Panel demo, stan „Po Próbie”, potem Próba Mocy i „Zrób Próbę jeszcze raz” | Wstęp mówi, że rozeta zostaje. Po testach ekran „Nowy wynik Próby” z poprzednim wynikiem przy każdym teście, rozeta i level bez zmian |
+
+# Zmiana marki (logo, kolory, kroje)
+
+Po przeniesieniu materiałów od Justyny i Hani przeszły 62 testy automatyczne na komputerze (1440 px) i emulowanym iPhonie 13:
+
+- wszystkie 23 pliki stron (22 strony i stary adres Rannych Mocy) w obu rozmiarach: bez błędów JavaScript, bez brakujących plików, bez przewijania w bok
+- logowanie demo, panel z kartą treningu i ikonami programów, mapa parkuru
+- Próba zaliczona z przyciskiem powtórki, certyfikat z logo i imieniem kursywą marki
+- zakup programu z BLIK od koszyka do potwierdzenia
+- start odtwarzacza i film ćwiczenia
+- voucher do druku z logo, kodem i grafiką marki
+- linie od kropek w hero do kadrów
+
+Do obejrzenia na telefonie po wgraniu (około 5 minut):
+
+| Nr | Co zrobić | Co powinno się stać |
+|---|---|---|
+| M1 | Strona główna | Logo w menu, kropki przy „w domu” i „w siodle”, na telefonie bez linii (linie są od 1080 px) |
+| M2 | Przewiń do końca strony | Gradientowa zachęta z białym tytułem, napis w stopce mieści się w szerokości ekranu |
+| M3 | Menu, „Programy” | Trzy programy z ikonami marki w sześciokątach |
+| M4 | Cennik, voucher | Karta vouchera w gradiencie z jednorożcem, naklejka „dla Ciebie” |
+| M5 | Dodaj stronę do ekranu głównego | Ikona to sześciokąt z gradientem i białym znakiem |
+| M6 | Udostępnij link w komunikatorze | Podgląd pokazuje nowy obrazek z hero (może pojawić się dopiero po odświeżeniu pamięci podglądów) |
+| M7 | Na iPhonie albo Macu otwórz stronę główną | Nagłówki w Avenir (grube jak „akademia” w logo), napis „jeździeckich” w stopce w Snell Roundhand. Na Windowsie i Androidzie są podobne darmowe kroje |
+| M8 | O Akademii, sekcja GOT'S for Horses | Logo GOT'S (głowa konia i napis) na białej karcie, kliknięcie otwiera sklep GOT'S |

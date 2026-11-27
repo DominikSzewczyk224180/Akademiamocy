@@ -454,6 +454,111 @@
     if (formEl) { new IntersectionObserver(function (w) { przyFormularzu = w[0].isIntersecting; odswiezDok(); }, { threshold: 0.15 }).observe(formEl); }
   }
 
+  /* 10. Hero: linie od kropek w nagłówku do kadrów, prowadzone jak ścieżka w znaku Akademii
+     (proste odcinki, zaokrąglone narożniki i jedna pętla). Liczone z położenia elementów,
+     więc pasują przy każdej szerokości okna. Na wąskich ekranach warstwa jest ukryta. */
+  var linie = $('[data-hero-linie]');
+  if (linie) {
+    var siatkaH = linie.parentNode;
+    var tekstH = $('.hero__text', siatkaH);
+    var kMata = $('[data-kropka="mata"]'), kSiodlo = $('[data-kropka="siodlo"]');
+    var kartaMata = $('.story--mata'), kartaSiodlo = $('.story--siodlo');
+    var celMata = $('[data-cel="mata"]'), celSiodlo = $('[data-cel="siodlo"]');
+    var pFiolet = $('[data-linia="mata"]', linie), pMorela = $('[data-linia="siodlo"]', linie), pin = $('[data-pin="mata"]', linie);
+    var ruchLinii = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var narysowane = false;
+    var prostokat = function (el) { return el.getBoundingClientRect(); };
+    var n1 = function (v) { return Math.round(v * 10) / 10; };
+    var prawyTekst = function () {
+      var max = 0;
+      /* Tylko prawdziwe litery: prostokąty węzłów tekstu, bez pudełek elementów blokowych */
+      $$('.hero__title, .hero__lead', tekstH).forEach(function (el) {
+        var w = doc.createTreeWalker(el, 4, null), wezel;
+        while ((wezel = w.nextNode())) {
+          if (!wezel.nodeValue.trim()) { continue; }
+          var zakres = doc.createRange();
+          zakres.selectNodeContents(wezel);
+          Array.prototype.forEach.call(zakres.getClientRects(), function (q) { if (q.width > 0) { max = Math.max(max, q.right); } });
+        }
+      });
+      $$('.hero__dot', tekstH).forEach(function (el) { max = Math.max(max, prostokat(el).right); });
+      $$('.hero__actions > *, .hero__facts li', tekstH).forEach(function (el) { max = Math.max(max, prostokat(el).right); });
+      return max;
+    };
+    var rysujLinie = function (zAnimacja) {
+      if (!kMata || !kSiodlo || !kartaMata || !celMata || !celSiodlo) { return; }
+      if (window.getComputedStyle(linie).display === 'none') { return; }
+      var g = prostokat(siatkaH), ox = g.left, oy = g.top;
+      var a1 = prostokat(kMata), a2 = prostokat(kSiodlo), km = prostokat(kartaMata), ks = prostokat(kartaSiodlo);
+      var cm = prostokat(celMata), cs = prostokat(celSiodlo);
+      var gapL = prawyTekst() - ox + 18, gapR = km.left - ox - 12, gapW = gapR - gapL;
+      linie.setAttribute('viewBox', '0 0 ' + n1(g.width) + ' ' + n1(g.height));
+      if (gapW < 90) { linie.classList.add('is-ciasno'); return; }
+      linie.classList.remove('is-ciasno');
+      var pinR = a1.height / 2 * 0.92;
+      var s1x = a1.right - ox + 3, s1y = a1.top + a1.height / 2 - oy;
+      var s2x = a2.right - ox + 3, s2y = a2.top + a2.height / 2 - oy;
+      var t1x = km.left - ox, t1y = cm.top + cm.height / 2 - oy;
+      var t2x = cs.left + cs.width / 2 - ox, t2y = cs.top - oy - 1;
+      /* Fiolet: w prawo, łukiem w dół przy kadrze maty, potem prosto do kropki przy podpisie */
+      var R = Math.min(44, gapW * 0.3);
+      var x1 = Math.min(gapL + gapW * 0.8, t1x - pinR - R - 6);
+      var d1 = 'M' + n1(s1x) + ' ' + n1(s1y) + ' L' + n1(x1 - R) + ' ' + n1(s1y) +
+        ' C' + n1(x1 - R * 0.45) + ' ' + n1(s1y) + ' ' + n1(x1) + ' ' + n1(s1y + R * 0.55) + ' ' + n1(x1) + ' ' + n1(s1y + R) +
+        ' L' + n1(x1) + ' ' + n1(t1y - R) +
+        ' C' + n1(x1) + ' ' + n1(t1y - R * 0.45) + ' ' + n1(x1 + R * 0.45) + ' ' + n1(t1y) + ' ' + n1(x1 + R) + ' ' + n1(t1y) +
+        ' L' + n1(t1x - pinR) + ' ' + n1(t1y);
+      /* Morela: w prawo, pętla w dół i z powrotem, w górę, nad kadrami i w dół do kropki w kadrze siodła */
+      var rL = Math.min(52, gapW * 0.24);
+      var x2 = gapL + gapW * 0.38;
+      var lewy = x2 - rL;
+      var gora = Math.min(km.top, ks.top) - oy - 30;
+      var R2 = Math.min(46, (t2y - gora) * 0.6);
+      var d2 = 'M' + n1(s2x) + ' ' + n1(s2y) + ' L' + n1(x2) + ' ' + n1(s2y) +
+        ' C' + n1(x2 + rL * 0.55) + ' ' + n1(s2y) + ' ' + n1(x2 + rL) + ' ' + n1(s2y + rL * 0.45) + ' ' + n1(x2 + rL) + ' ' + n1(s2y + rL) +
+        ' C' + n1(x2 + rL) + ' ' + n1(s2y + rL * 1.55) + ' ' + n1(x2 + rL * 0.55) + ' ' + n1(s2y + rL * 2) + ' ' + n1(x2) + ' ' + n1(s2y + rL * 2) +
+        ' C' + n1(x2 - rL * 0.55) + ' ' + n1(s2y + rL * 2) + ' ' + n1(lewy) + ' ' + n1(s2y + rL * 1.55) + ' ' + n1(lewy) + ' ' + n1(s2y + rL) +
+        ' L' + n1(lewy) + ' ' + n1(gora + R2) +
+        ' C' + n1(lewy) + ' ' + n1(gora + R2 * 0.45) + ' ' + n1(lewy + R2 * 0.45) + ' ' + n1(gora) + ' ' + n1(lewy + R2) + ' ' + n1(gora) +
+        ' L' + n1(t2x - R2) + ' ' + n1(gora) +
+        ' C' + n1(t2x - R2 * 0.45) + ' ' + n1(gora) + ' ' + n1(t2x) + ' ' + n1(gora + R2 * 0.45) + ' ' + n1(t2x) + ' ' + n1(gora + R2) +
+        ' L' + n1(t2x) + ' ' + n1(t2y);
+      pFiolet.setAttribute('d', d1);
+      pMorela.setAttribute('d', d2);
+      pin.setAttribute('cx', n1(t1x));
+      pin.setAttribute('cy', n1(t1y));
+      pin.setAttribute('r', n1(pinR));
+      if (zAnimacja && ruchLinii && pFiolet.getTotalLength) {
+        [pFiolet, pMorela].forEach(function (p, i) {
+          var dl = p.getTotalLength();
+          p.style.transition = 'none';
+          p.style.strokeDasharray = dl + ' ' + dl;
+          p.style.strokeDashoffset = dl;
+          p.getBoundingClientRect();
+          p.style.transition = 'stroke-dashoffset 1.5s cubic-bezier(0.45, 0, 0.2, 1) ' + (0.1 + i * 0.3) + 's';
+          p.style.strokeDashoffset = '0';
+        });
+        pin.style.opacity = '0';
+        window.setTimeout(function () { pin.style.opacity = '1'; }, 1500);
+      } else if (!zAnimacja) {
+        [pFiolet, pMorela].forEach(function (p) { p.style.transition = 'none'; p.style.strokeDasharray = 'none'; p.style.strokeDashoffset = '0'; });
+      }
+    };
+    var start = function () {
+      if (narysowane) { return; }
+      narysowane = true;
+      rysujLinie(true);
+    };
+    var poCzcionkach = (doc.fonts && doc.fonts.ready) ? doc.fonts.ready : Promise.resolve();
+    poCzcionkach.then(function () { window.setTimeout(start, ruchLinii ? 1050 : 0); });
+    var czasLinii = null;
+    window.addEventListener('resize', function () {
+      window.clearTimeout(czasLinii);
+      czasLinii = window.setTimeout(function () { if (narysowane) { rysujLinie(false); } }, 120);
+    });
+    window.addEventListener('load', function () { if (narysowane) { rysujLinie(false); } });
+  }
+
   /* 9. Rok w stopce */
   $$('[data-rok]').forEach(function (n) { n.textContent = String(new Date().getFullYear()); });
 })();

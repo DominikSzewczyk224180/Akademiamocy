@@ -53,10 +53,16 @@ def chipy_leveli(p):
     return "".join(out)
 
 
+def grafika_programu(p, klasa="prog__art", leniwie=True):
+    g = p["grafika"]
+    return ('<img class="%s" src="assets/marka/ikony/%s.webp" width="%d" height="%d" alt=""%s>'
+            % (klasa, g["plik"], g["w"], g["h"], ' loading="lazy" decoding="async"' if leniwie else ""))
+
+
 def karta_programu(p):
     return (
         '          <article class="prog prog--%(kolor)s">\n'
-        '            <div class="prog__top"><svg class="prog__icon" aria-hidden="true"><use href="#%(ikona)s"></use></svg><span class="prog__time">%(czas)s</span></div>\n'
+        '            <div class="prog__top"><span class="prog__plate heks-plytka" aria-hidden="true">%(grafika)s</span><span class="prog__time">%(czas)s</span></div>\n'
         '            <div class="prog__body">\n'
         '              <h3 class="prog__name"><a class="prog__link" href="program-%(id)s.html">%(nazwa)s</a></h3>\n'
         '              <p class="prog__text">%(krotko)s</p>\n'
@@ -64,7 +70,7 @@ def karta_programu(p):
         '              <div class="prog__foot"><span>%(czestotliwosc)s</span><span class="prog__more" aria-hidden="true">Zobacz program</span></div>\n'
         '            </div>\n'
         '          </article>'
-    ) % dict(kolor=p["kolor"], ikona=p["ikona"], czas=t(p["czas"]), id=p["id"], nazwa=t(p["nazwa"]),
+    ) % dict(kolor=p["kolor"], grafika=grafika_programu(p), czas=t(p["czas"]), id=p["id"], nazwa=t(p["nazwa"]),
              krotko=t(p["krotko"]), chipy=chipy_leveli(p), czestotliwosc=t(p["czestotliwosc"]))
 
 
@@ -72,9 +78,9 @@ def flyout():
     linki = []
     for p in DANE["programy"]:
         linki.append(
-            '              <a class="fly fly--%s" href="program-%s.html"><span class="fly__icon"><svg class="ico" aria-hidden="true"><use href="#%s"/></svg></span>'
+            '              <a class="fly fly--%s" href="program-%s.html"><span class="fly__icon fly__icon--art heks-plytka" aria-hidden="true">%s</span>'
             '<span class="fly__text"><strong>%s</strong><span>%s, %s</span></span></a>'
-            % (p["kolor"], p["id"], p["ikona"], t(p["nazwa"]), t(p["haslo"]), t(p["czas"])))
+            % (p["kolor"], p["id"], grafika_programu(p, "fly__art"), t(p["nazwa"]), t(p["haslo"]), t(p["czas"])))
     linki.append('              <a class="fly fly--plain" href="lista.html"><span class="fly__text"><strong>Nie wiesz, który wybrać?</strong><span>Odpowiedz na kilka pytań, dobierzemy program</span></span></a>')
     return "\n".join(linki)
 
@@ -131,6 +137,7 @@ def program_placeholdery(p):
         "p.kolor_band": p["kolor"],
         "p.band_trening": band_trening,
         "p.ikona": p["ikona"],
+        "p.grafika_bilet": grafika_programu(p, "ticket__art", leniwie=False),
         "p.nazwa": t(p["nazwa"]),
         "p.krotka": t(p["krotka"]),
         "p.krotka_dopelniacz": t(p["krotkaBiernik"]),

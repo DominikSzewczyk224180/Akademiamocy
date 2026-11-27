@@ -45,6 +45,20 @@
     s.appendChild(u);
     return s;
   }
+  /* Ikona marki programu (gradientowa grafika) na jasnym sześciokącie */
+  function grafika(p, klasa) {
+    var s = el('span', 'heks-plytka' + (klasa ? ' ' + klasa : ''));
+    s.setAttribute('aria-hidden', 'true');
+    if (!p.grafika) { return s; }
+    var i = doc.createElement('img');
+    i.src = 'assets/marka/ikony/' + p.grafika.plik + '.webp';
+    i.width = p.grafika.w;
+    i.height = p.grafika.h;
+    i.alt = '';
+    i.decoding = 'async';
+    s.appendChild(i);
+    return s;
+  }
   function link(tekst, href, klasa, ikonaId) {
     var a = el('a', klasa || 'btn btn--dark');
     a.href = href;
@@ -658,12 +672,20 @@
       $('[data-v-kopiuj]').hidden = true;
       return;
     }
-    var tpl = doc.getElementById('tpl-rozeta-mala') || doc.getElementById('tpl-rozeta-step');
-    var r = el('div', 'vdruk__rozeta');
-    if (tpl) { r.appendChild(tpl.content.cloneNode(true)); }
-    box.appendChild(r);
+    /* Lewa strona: gradient marki z białym jednorożcem i kursywą, jak karty z makiety */
+    var art = el('div', 'vdruk__art');
+    art.setAttribute('aria-hidden', 'true');
+    art.appendChild(el('span', 'vdruk__jednorozec'));
+    art.appendChild(el('p', 'vdruk__script', 'Prezent dla jeźdźca'));
+    box.appendChild(art);
     var t = el('div', 'vdruk__tresc');
-    t.appendChild(el('p', 'vdruk__marka', 'Akademia Mocy Jeździeckich'));
+    var logo = doc.createElement('img');
+    logo.className = 'vdruk__logo';
+    logo.src = 'assets/marka/logo-poziome.svg';
+    logo.width = 973;
+    logo.height = 316;
+    logo.alt = 'Akademia Mocy Jeździeckich';
+    t.appendChild(logo);
     t.appendChild(el('p', 'vdruk__typ', 'Voucher prezentowy'));
     t.appendChild(el('h1', 'vdruk__nazwa', v.nazwa));
     if (v.dla) { t.appendChild(el('p', 'vdruk__dla', 'Dla: ' + v.dla + (v.od ? ', od: ' + v.od : ''))); }
@@ -825,7 +847,7 @@
         var ma = mam.indexOf(p.id) !== -1;
         var c = el('article', 'szp szp--' + p.kolor + (ma ? '' : ' szp--zamkniety') + (s.program === p.id ? ' is-on' : ''));
         var g = el('div', 'szp__gora');
-        g.appendChild(ikona(p.ikona, 'szp__ikona'));
+        g.appendChild(grafika(p, 'szp__ikona'));
         g.appendChild(el('span', 'szp__stan', s.program === p.id ? 'teraz trenujesz' : (ma ? 'w Twoim dostępie' : 'bez dostępu')));
         c.appendChild(g);
         c.appendChild(el('h3', 'szp__nazwa', p.nazwa));

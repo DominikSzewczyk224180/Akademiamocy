@@ -1,7 +1,7 @@
 # Akademia Mocy Jeździeckich: demo, etap 5
 
 Część publiczna (etap 2), pełny odtwarzacz treningu (etap 3), strefa kursantki (etap 4) oraz zakup i konto (etap 5): cennik, koszyk, udawana płatność BLIK, odblokowany program, logowanie i vouchery.
-Wygląd, kroje i kolory są te same co w etapie 1. Testy na telefonach: `TESTY.md`.
+Wygląd jest już w barwach marki od Justyny i Hani: logo, kolory, kroje, ikony i jednorożce (sekcja „Marka”). Testy na telefonach: `TESTY.md`.
 
 ## Strony
 
@@ -133,13 +133,67 @@ Do sprawdzenia z prawnikiem przed startem: treść zgody na natychmiastowy dost�
 
 Zaliczoną Próbę można powtarzać jako sprawdzian formy: na stronie Próby jest przycisk „Zrób Próbę jeszcze raz”. Powtórka nie zmienia rozety, odblokowanego levelu ani certyfikatu i nie uruchamia tygodnia celowanego, nawet przy słabszym wyniku. Na końcu każdy test stoi obok poprzedniego podejścia z różnicą w sekundach (w testach na dwie strony liczy się słabsza strona). Powtórki są oznaczone w tabeli w Postępach.
 
+## Marka
+
+Materiały od Justyny i Hani (logo, paleta, kroje, gradienty, ikony, jednorożce, makiety hero) są przeniesione na całą stronę, łącznie ze strefą kursantki, sklepem, voucherem, certyfikatem i ikonami aplikacji.
+
+### Kolory
+
+| Kolor | Kod | Gdzie |
+|---|---|---|
+| Śliwka | `#8E3089` | logo, kropka „w domu”, linia do kadru „Na macie”, akcenty tekstu |
+| Lawenda | `#A075B1` | pasy i karty (jaśniejsza wersja `#EEE5F2`), gradienty |
+| Róż | `#EE7AAA` | pasy i karty (jaśniejsza wersja `#FCE3EE`), gradienty |
+| Morela | `#F8AE5B` | kropka „w siodle”, linia do kadru „W siodle”, karty (jaśniejsza `#FDE5CB`) |
+| Grafit | `#48403E` | tekst, ciemne przyciski, ciemny pas Próby Mocy |
+
+Zmienne są na górze `css/style.css` (`--plum`, `--lavender`, `--brand-pink`, `--apricot`, `--graphite` i jaśniejsze odcienie). Stare kolory (zieleń szałwii, żółć masła) zostały przemapowane na rodziny lawendy i moreli z zachowaniem jasności, więc kontrast tekstu się nie zmienił. Klipy ćwiczeń i ilustracje testów Próby też są przemalowane na nową paletę (mięta na lawendę, maślany żółty na morelę), róż postaci został bez zmian.
+
+### Kroje
+
+Marka używa krojów Avenir (Heavy i Book) i Snell Roundhand. Oba są płatne, więc nie można wgrać ich plików na stronę bez licencji webowej. Są za to wbudowane w macOS i iOS, dlatego strona korzysta z nich prosto z systemu, bez wysyłania plików:
+
+- **Mac i iPhone:** nagłówki i napis w stopce w Avenir Heavy (800) i Avenir Book (400), tekst i przyciski w Avenir Next (ta sama rodzina, ma pośrednie grubości), kursywa w Snell Roundhand. To dokładnie kroje z brandbooka.
+- **Windows i Android:** tych krojów tam nie ma, więc strona pokazuje darmowe odpowiedniki na licencji OFL, wgrane razem ze stroną: **Nunito Sans** zamiast Avenir (`assets/fonts/nunito-sans-*.woff2`, licencja `OFL-NunitoSans.txt`) i **Great Vibes** zamiast Snell Roundhand (`assets/fonts/great-vibes-*.woff2`, licencja `OFL-GreatVibes.txt`).
+
+Kolejność krojów ustawiają zmienne na górze `css/style.css`: `--font` (tekst), `--font-brand` (nagłówki i napis z logo) i `--font-script` (kursywa). Jeśli Justyna kupi licencję webową Avenir i Snell Roundhand (np. w MyFonts od Linotype), wystarczy dodać pliki do `assets/fonts/` z `@font-face`, a oryginalne kroje pokażą się na każdym urządzeniu.
+
+### Logo i znak
+
+Pliki są w `assets/marka/`, w wektorach odrysowanych z przesłanych PNG:
+
+- `logo.svg`: sześciokąt z gradientem i białym znakiem plus napis w trzech liniach (makieta 1). W menu, stopce i na certyfikacie.
+- `logo-poziome.svg`: znak bez sześciokąta i napis w dwóch liniach, śliwkowy (makieta 2). Na voucherze, na gradiencie w bieli (filtr CSS).
+- `znak.svg`: sam sześciokąt ze znakiem. W menu strefy, na bramce płatności. `assets/favicon.svg` to lżejsza wersja znaku z gradientem SVG.
+- `heks.webp`: sześciokąt z ziarnistym gradientem marki. Tło naklejek („ruch ten sam”, „7 min”, „gotowe”, „dla Ciebie”, „Próba Mocy”, „brawo!”).
+- `gots/gots-glowa.svg` i `gots/gots-napis.svg`: logo GOT'S for Horses (głowa konia i napis), odrysowane w wektorach z przesłanych PNG. Na stronie O Akademii, na białej karcie z linkiem do sklepu.
+- `mix.webp`: gradient „łagodne mixy” (bez napisu). Tło zachęty na końcu stron i lewej części vouchera.
+
+Ikony aplikacji (`assets/ikona-180.png`, `-192`, `-512`, `ikona-maskowalna-512.png`) są wyrenderowane ze `znak.svg` na kremowym tle, maskowalna ma znak w bezpiecznym polu.
+
+### Kształt marki
+
+Sześciokąt z logo jest kształtem przewodnim: naklejki, płytki pod ikonami programów (karty, menu „Programy”, bilet na stronie programu, panel kursantki) i wartości na stronie O Akademii. Zmienna `--heks` w `css/style.css` to maska sześciokąta, a klasa `.heks-plytka` to gotowa płytka z ikoną w środku. Rozety zostały tylko tam, gdzie znaczą nagrodę za Próbę Mocy.
+
+### Ikony i jednorożce
+
+- Ikony marki: `assets/marka/ikony/*.webp` (12 ikon z przesłanego zestawu, tło usunięte). Programy: Ogólny `skok`, Gimnastyka `kon-klus`, Poranne Moce `szczotki` (pole `grafika` w `data/programs.js`). O Akademii: `jezdziec-klus`, `podkowa-szczotki`, `kask`, `kon-siano`. Ikona `siano` i pozostałe są w zapasie.
+- Jednorożce: `assets/marka/jednorozec.webp` (kadr „Na macie” w hero i karta vouchera) i `jednorozec-wesoly.webp` (zapas).
+- Arkusze ikon ze stocka (kreskowe zestawy z przesłanych materiałów) posłużyły tylko jako wskazówka stylu i nie są skopiowane na stronę.
+
+Do potwierdzenia z Justyną i Hanią: prawa do ikon i jednorożców (czy są własne, czy z licencją, która pozwala na użycie w internecie).
+
+### Obrazek udostępniania
+
+`assets/og.jpg` (1200 x 630) powstaje z pliku `_zrodla/og/og-karta.html`: to ten sam układ co hero (tytuł z kropkami, oba kadry, naklejka i linie). Po zmianie hero wystarczy otworzyć ten plik w przeglądarce w oknie 1200 x 630 i zrobić zrzut.
+
 ## Konie na stronie
 
-Pliki są w `assets/img/konie/`: koń w kresce (`kon.svg`), koń z jeźdźczynią (`kon-jezdziec.svg`), blada sylwetka do tła (`kon-sylwetka.svg`), znak z głową konia (`glowa-konia.svg`) i kafelek wzoru (`wzor-konie.svg`).
+Pliki są w `assets/img/konie/`: koń w kresce (`kon.svg`), koń z jeźdźczynią (`kon-jezdziec.svg`), blada sylwetka do tła (`kon-sylwetka.svg`), znak z głową konia (`glowa-konia.svg`, zapasowy: przy GOT'S jest teraz ich prawdziwe logo) i kafelek wzoru (`wzor-konie.svg`).
 
 W hero kadr „Na macie” pokazuje tę samą kobietę, która w kadrze „W siodle” siedzi na koniu, tym razem w mostku biodrowym: `assets/img/kadr-mata-ruch.svg` to wersja w ruchu (unoszenie, przytrzymanie, opuszczanie w 4,2 s), a `assets/img/kadr-mata.svg` to nieruchoma pozycja szczytowa dla osób z wyłączonymi animacjami i do obrazka udostępniania.
 
-Gdzie są użyte: kadr „W siodle” w hero i obrazek udostępniania (`assets/img/kadr-siodlo.svg`, `assets/og.png`), koń przy „Co poczujesz w siodle”, koń na starcie planu parkuru, wzór w pasie cennika (strona główna i cennik), sylwetka w zachęcie na końcu stron, znak przy GOT'S for Horses (O Akademii), koń z jeźdźczynią na mapie parkuru w strefie (wjeżdża do bieżącej przeszkody) i nad bieżącą przeszkodą w panelu. Ruch koni wyłącza się, gdy ktoś ma w systemie ograniczenie animacji.
+Gdzie są użyte: kadr „W siodle” w hero i obrazek udostępniania (`assets/img/kadr-siodlo.svg`, `assets/og.jpg`), koń przy „Co poczujesz w siodle”, koń na starcie planu parkuru, wzór w pasie cennika (strona główna i cennik), biała sylwetka w zachęcie na końcu stron, koń z jeźdźczynią na mapie parkuru w strefie (wjeżdża do bieżącej przeszkody) i nad bieżącą przeszkodą w panelu. Ruch koni wyłącza się, gdy ktoś ma w systemie ograniczenie animacji.
 
 Podstawa sylwetki konia: rysunek „Horse” autorstwa Andreasa Preussa (marauder) z openclipart, udostępniony jako CC0 (bez ograniczeń praw autorskich), dostępny w zestawie danych scikit-image. Kreska, anatomia, grzywa, ogon, cieniowanie, jeźdźczyni, siodło i ogłowie to rysunek własny.
 
@@ -214,7 +268,7 @@ Demo działa też po dwukliku w `index.html` na dysku, bez serwera.
 - `noindex, nofollow`: demo nie trafi do Google.
 - Fonty są w paczce, bez Google Fonts (szybciej i zgodnie z RODO).
 - Formularze mają etykiety, komunikaty błędów przy polach i obsługę z klawiatury. Pigułki w formularzu to prawdziwe pola radio i checkbox.
-- Pastele tylko w tłach i ozdobach. Tekst zawsze w kolorze kakao.
+- Pastele i gradienty tylko w tłach i ozdobach. Tekst zawsze grafitowy (#48403E), a na gradiencie biały, w dużym rozmiarze albo na białej karcie.
 - Przy ustawieniu „ogranicz ruch” animacje się wyłączają.
 
 ## Kolejne etapy demo
